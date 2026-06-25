@@ -1,0 +1,7 @@
+.DS_Store
+Thumbs.db
+.claude/
+
+# Исходные присланные фото (рабочие копии лежат в assets/)
+WhatsApp Image*.jpeg
+adaldentlogo.jpg

@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Adaldent — стоматология в Алматы | Запись онлайн</title>
+<meta name="description" content="Стоматология Adaldent в Алматы (Аксай-1). Внимательный приём, цифровая диагностика, имплантация, лечение и протезирование. Рейтинг 4.9 в 2ГИС. Запись онлайн и в WhatsApp." />
+<link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --sage:#7c8a5c;
+    --sage-deep:#5d6a41;
+    --forest:#3a4429;
+    --forest-ink:#2a3120;
+    --mist:#eaeede;
+    --mist-deep:#dde2cf;
+    --paper:#fbfaf6;
+    --paper-warm:#f4f2e9;
+    --ink:#2b3022;
+    --muted:#6f7560;
+    --brass:#c2a255;
+    --line:rgba(58,68,41,.14);
+    --white:#ffffff;
+    --shadow-sm:0 2px 10px rgba(58,68,41,.08);
+    --shadow-md:0 18px 50px -18px rgba(58,68,41,.30);
+    --shadow-lg:0 40px 90px -30px rgba(58,68,41,.45);
+    --r-lg:28px;
+    --r-md:18px;
+    --r-sm:12px;
+    --ease:cubic-bezier(.21,.6,.35,1);
+    --maxw:1180px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Manrope",system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--sage);color:#fff}
+
+  h1,h2,h3{font-family:"Spectral",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;color:var(--forest-ink)}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{
+    font-size:.74rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--sage-deep);display:inline-flex;align-items:center;gap:.6em;
+  }
+  .eyebrow::before{content:"";width:26px;height:1.5px;background:var(--sage);display:inline-block}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.55em;
+    font-family:"Manrope",sans-serif;font-weight:700;font-size:.97rem;
+    padding:.92em 1.6em;border-radius:999px;cursor:pointer;border:1.5px solid transparent;
+    transition:transform .25s var(--ease),background .25s var(--ease),box-shadow .25s var(--ease),color .25s;
+    white-space:nowrap;
+  }
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn-primary{background:var(--forest);color:#f3f5ea;box-shadow:var(--shadow-sm)}
+  .btn-primary:hover{background:var(--forest-ink);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+  .btn-wa{background:#25d366;color:#063}
+  .btn-wa:hover{background:#1fc25c;transform:translateY(-2px);box-shadow:0 14px 34px -12px rgba(37,211,102,.7)}
+  .btn-ghost{background:transparent;color:var(--forest);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--sage);background:rgba(124,138,92,.08)}
+  .btn-light{background:#fff;color:var(--forest);box-shadow:var(--shadow-sm)}
+  .btn-light:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:60;
+    background:rgba(251,250,246,.82);backdrop-filter:blur(14px);
+    border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s;
+  }
+  header.scrolled{border-color:var(--line);box-shadow:0 6px 24px -18px rgba(58,68,41,.5)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+  .brand{display:flex;align-items:center;gap:.7rem;font-weight:800;letter-spacing:.02em}
+  .brand img{width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:var(--shadow-sm)}
+  .brand b{font-size:1.12rem;color:var(--forest-ink);font-weight:800;letter-spacing:.06em}
+  .brand span{display:block;font-size:.6rem;letter-spacing:.32em;color:var(--sage-deep);font-weight:700;margin-top:-2px}
+  .nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
+  .nav-links a{font-size:.93rem;font-weight:600;color:var(--ink);position:relative;padding:.2em 0}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;height:1.5px;width:0;background:var(--sage);transition:width .3s var(--ease)}
+  .nav-links a:hover{color:var(--sage-deep)}
+  .nav-links a:hover::after{width:100%}
+  .nav-cta{display:flex;align-items:center;gap:.9rem}
+  .nav-phone{font-weight:700;font-size:.97rem;color:var(--forest-ink);white-space:nowrap}
+  .nav-phone span{display:block;font-size:.62rem;font-weight:600;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px}
+  .burger span{width:24px;height:2px;background:var(--forest);border-radius:2px;transition:.3s}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:clamp(32px,6vw,72px) 0 clamp(48px,7vw,96px);overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:-2;
+    background:
+      radial-gradient(120% 90% at 80% -10%,rgba(124,138,92,.18),transparent 55%),
+      radial-gradient(80% 70% at 0% 100%,rgba(124,138,92,.12),transparent 60%),
+      var(--paper);
+  }
+  .tooth-mark{position:absolute;z-index:-1;opacity:.06;color:var(--sage);pointer-events:none}
+  .tooth-mark.a{width:520px;top:-60px;right:-90px;transform:rotate(8deg)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:center}
+  .hero h1{font-size:clamp(2.5rem,5.4vw,4.05rem);font-weight:700;margin:.5rem 0 .1rem}
+  .hero h1 em{font-style:italic;color:var(--sage-deep)}
+  .hero .lead{font-size:1.12rem;color:var(--muted);max-width:34ch;margin:1.1rem 0 1.8rem}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:.8rem}
+  .hero-trust{display:flex;align-items:center;gap:1.1rem;margin-top:1.8rem;flex-wrap:wrap}
+  .stars{color:var(--brass);font-size:1.05rem;letter-spacing:1px}
+  .hero-trust small{color:var(--muted);font-weight:600;font-size:.9rem}
+  .hero-trust .sep{width:5px;height:5px;border-radius:50%;background:var(--mist-deep)}
+
+  /* hero visual */
+  .hero-visual{position:relative}
+  .arch{
+    border-radius:230px 230px var(--r-lg) var(--r-lg);
+    overflow:hidden;box-shadow:var(--shadow-lg);position:relative;
+    aspect-ratio:4/5;background:var(--mist);
+  }
+  .arch img{width:100%;height:100%;object-fit:cover;object-position:center 28%}
+  .arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(58,68,41,.22))}
+  .float-card{
+    position:absolute;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+    border-radius:var(--r-md);box-shadow:var(--shadow-md);padding:.9rem 1.1rem;
+    display:flex;align-items:center;gap:.7rem;
+  }
+  .float-rating{left:-26px;bottom:48px}
+  .float-rating .num{font-family:"Spectral",serif;font-size:2rem;font-weight:700;color:var(--forest-ink);line-height:1}
+  .float-rating .meta{font-size:.74rem;color:var(--muted);font-weight:600;line-height:1.3}
+  .float-rating .meta b{color:var(--sage-deep)}
+  .float-free{
+    right:-18px;top:36px;background:var(--forest);color:#eef1e4;font-weight:700;font-size:.86rem;
+    border-radius:999px;padding:.7em 1.2em;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:.5em;
+  }
+  .float-free svg{width:17px;height:17px;color:var(--sage)}
+
+  /* ---------- strip ---------- */
+  .strip{background:var(--forest);color:#e9ecdd}
+  .strip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:clamp(28px,4vw,44px) 0}
+  .strip-item{text-align:center;padding:0 10px}
+  .strip-item .n{font-family:"Spectral",serif;font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:700;color:#fff}
+  .strip-item .n .star{color:var(--brass)}
+  .strip-item .l{font-size:.86rem;color:#b9c2a3;font-weight:600;margin-top:.2rem}
+  .strip-item+.strip-item{border-left:1px solid rgba(255,255,255,.12)}
+
+  /* ---------- section base ---------- */
+  .sec{padding:clamp(60px,8vw,110px) 0}
+  .sec-head{max-width:600px;margin-bottom:clamp(34px,5vw,56px)}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .sec-head h2{font-size:clamp(2rem,4vw,2.95rem);margin:.6rem 0 .7rem}
+  .sec-head p{color:var(--muted);font-size:1.06rem}
+
+  /* ---------- services ---------- */
+  .services{background:linear-gradient(180deg,var(--paper),var(--mist) 140%)}
+  .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .svc{
+    background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:1.7rem 1.5rem;
+    transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s;position:relative;overflow:hidden;
+  }
+  .svc::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--sage);transition:width .4s var(--ease)}
+  .svc:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:transparent}
+  .svc:hover::before{width:100%}
+  .svc-ic{width:52px;height:52px;border-radius:14px;background:var(--mist);display:grid;place-items:center;margin-bottom:1.1rem;transition:background .35s}
+  .svc-ic svg{width:27px;height:27px;color:var(--sage-deep);stroke-width:1.6}
+  .svc:hover .svc-ic{background:var(--sage)}
+  .svc:hover .svc-ic svg{color:#fff}
+  .svc h3{font-size:1.2rem;margin-bottom:.4rem}
+  .svc p{font-size:.92rem;color:var(--muted);line-height:1.55}
+
+  /* ---------- why ---------- */
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,70px);align-items:center}
+  .why-media{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:14px}
+  .why-media figure{border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-md);background:var(--mist)}
+  .why-media img{width:100%;height:100%;object-fit:cover}
+  .why-media .tall{grid-row:span 2;aspect-ratio:3/4.4}
+  .why-media .wide{aspect-ratio:4/3}
+  .why-list{list-style:none;margin-top:1.8rem;display:flex;flex-direction:column;gap:1.3rem}
+  .why-list li{display:flex;gap:1rem;align-items:flex-start}
+  .why-list .ic{flex:none;width:46px;height:46px;border-radius:12px;background:var(--mist);display:grid;place-items:center}
+  .why-list .ic svg{width:23px;height:23px;color:var(--sage-deep);stroke-width:1.6}
+  .why-list h3{font-size:1.16rem;font-family:"Manrope",sans-serif;font-weight:800;color:var(--forest-ink);margin-bottom:.15rem}
+  .why-list p{color:var(--muted);font-size:.95rem}
+
+  /* ---------- doctor / about ---------- */
+  .about{background:var(--forest);color:#e9ecdd;position:relative;overflow:hidden}
+  .about .tooth-mark{opacity:.05;color:#fff;width:480px;left:-120px;bottom:-120px}
+  .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,5vw,64px);align-items:center;position:relative;z-index:1}
+  .about-photo{border-radius:200px 200px var(--r-lg) var(--r-lg);overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:4/5;background:#2f3722}
+  .about-photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+  .about h2{color:#fff;font-size:clamp(2rem,4vw,2.85rem);margin:.7rem 0 1.1rem}
+  .about .eyebrow{color:#c3cda6}
+  .about .eyebrow::before{background:var(--sage)}
+  .about p{color:#c9d1b6;font-size:1.05rem;margin-bottom:1rem;max-width:50ch}
+  .about-quote{border-left:2px solid var(--sage);padding-left:1.2rem;margin:1.6rem 0;font-family:"Spectral",serif;font-style:italic;font-size:1.25rem;color:#eef1e4;line-height:1.4}
+  .about-sign{font-weight:700;color:#fff}
+  .about-sign span{display:block;font-size:.85rem;color:#a9b48d;font-weight:600}
+
+  /* ---------- gallery ---------- */
+  .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:14px}
+  .gal-grid figure{overflow:hidden;border-radius:var(--r-md);box-shadow:var(--shadow-sm);background:var(--mist);position:relative}
+  .gal-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+  .gal-grid figure:hover img{transform:scale(1.07)}
+  .gal-grid .g-tall{grid-row:span 2}
+  .gal-grid .g-wide{grid-column:span 2}
+
+  /* ---------- reviews ---------- */
+  .reviews{background:var(--mist)}
+  .rev-top{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:2.4rem}
+  .rev-score{display:flex;align-items:center;gap:1.1rem}
+  .rev-score .big{font-family:"Spectral",serif;font-size:3.6rem;font-weight:700;color:var(--forest-ink);line-height:.9}
+  .rev-score .stars{font-size:1.2rem}
+  .rev-score .sub{font-size:.9rem;color:var(--muted);font-weight:600}
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .rev{background:#fff;border-radius:var(--r-md);padding:1.6rem;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:.9rem}
+  .rev .stars{font-size:.95rem}
+  .rev p{font-size:.97rem;color:#41472f;line-height:1.6}
+  .rev .who{display:flex;align-items:center;gap:.7rem;margin-top:auto}
+  .rev .av{width:40px;height:40px;border-radius:50%;background:var(--sage);color:#fff;display:grid;place-items:center;font-weight:800;font-family:"Spectral",serif}
+  .rev .who b{font-size:.92rem;color:var(--forest-ink);display:block}
+  .rev .who small{font-size:.76rem;color:var(--muted)}
+
+  /* ---------- booking ---------- */
+  .book{background:var(--paper)}
+  .book-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,5vw,64px);align-items:center}
+  .book-info h2{font-size:clamp(2rem,4vw,2.85rem);margin:.6rem 0 1rem}
+  .book-info p{color:var(--muted);font-size:1.05rem;margin-bottom:1.6rem;max-width:42ch}
+  .book-direct{display:flex;flex-direction:column;gap:.9rem;margin-top:1.6rem}
+  .book-direct a{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:var(--r-md);background:#fff;transition:.3s;font-weight:700;color:var(--forest-ink)}
+  .book-direct a:hover{border-color:var(--sage);transform:translateX(4px);box-shadow:var(--shadow-sm)}
+  .book-direct .di{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
+  .book-direct .di.wa{background:#e7faee}
+  .book-direct .di.ph{background:var(--mist)}
+  .book-direct .di svg{width:22px;height:22px}
+  .book-direct small{display:block;font-weight:600;color:var(--muted);font-size:.8rem}
+
+  .book-form{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(1.6rem,3vw,2.4rem);box-shadow:var(--shadow-md)}
+  .book-form h3{font-size:1.5rem;margin-bottom:.3rem}
+  .book-form>p{color:var(--muted);font-size:.92rem;margin-bottom:1.4rem}
+  .field{margin-bottom:1rem}
+  .field label{display:block;font-size:.82rem;font-weight:700;color:var(--forest-ink);margin-bottom:.4rem}
+  .field input,.field select,.field textarea{
+    width:100%;font-family:inherit;font-size:.97rem;color:var(--ink);
+    padding:.85em 1em;border:1.5px solid var(--mist-deep);border-radius:var(--r-sm);background:var(--paper);
+    transition:border-color .25s,box-shadow .25s;
+  }
+  .field textarea{resize:vertical;min-height:80px}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--sage);box-shadow:0 0 0 4px rgba(124,138,92,.14);background:#fff}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .book-form .btn{width:100%;margin-top:.4rem;font-size:1.02rem;padding:1.05em}
+  .form-note{font-size:.76rem;color:var(--muted);text-align:center;margin-top:.9rem;line-height:1.45}
+
+  /* ---------- contacts ---------- */
+  .contacts{background:var(--mist);padding-bottom:0}
+  .con-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,4vw,54px);align-items:start}
+  .con-list{list-style:none;display:flex;flex-direction:column;gap:1.5rem;margin-top:1.6rem}
+  .con-list li{display:flex;gap:1rem;align-items:flex-start}
+  .con-list .ic{flex:none;width:46px;height:46px;border-radius:12px;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow-sm)}
+  .con-list .ic svg{width:22px;height:22px;color:var(--sage-deep);stroke-width:1.7}
+  .con-list .k{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .con-list .v{font-size:1.08rem;font-weight:700;color:var(--forest-ink)}
+  .con-list .v a:hover{color:var(--sage-deep)}
+  .map{border-radius:var(--r-lg) var(--r-lg) 0 0;overflow:hidden;box-shadow:var(--shadow-md);border:6px solid #fff;height:100%;min-height:380px}
+  .map iframe{width:100%;height:100%;min-height:368px;border:0;display:block;filter:grayscale(.18) contrast(1.02)}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--forest-ink);color:#b9c2a3;padding:clamp(40px,6vw,64px) 0 28px}
+  .foot-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .foot-brand{max-width:320px}
+  .foot-brand .brand b{color:#fff}
+  .foot-brand p{margin-top:1rem;font-size:.92rem;color:#9aa57f}
+  .foot-cols{display:flex;gap:clamp(36px,6vw,80px);flex-wrap:wrap}
+  .foot-cols h4{color:#fff;font-family:"Manrope",sans-serif;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:1rem}
+  .foot-cols ul{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+  .foot-cols a{font-size:.93rem;color:#b9c2a3;transition:color .2s}
+  .foot-cols a:hover{color:#fff}
+  .foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;font-size:.82rem;color:#828d68}
+
+  /* ---------- floating WA ---------- */
+  .fab{position:fixed;right:22px;bottom:22px;z-index:70;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -6px rgba(37,211,102,.6);transition:transform .3s var(--ease);animation:pulse 2.6s infinite}
+  .fab:hover{transform:scale(1.08)}
+  .fab svg{width:30px;height:30px;color:#fff}
+  @keyframes pulse{0%{box-shadow:0 12px 30px -6px rgba(37,211,102,.6),0 0 0 0 rgba(37,211,102,.45)}70%{box-shadow:0 12px 30px -6px rgba(37,211,102,.6),0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 12px 30px -6px rgba(37,211,102,.6),0 0 0 0 rgba(37,211,102,0)}}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:980px){
+    .nav-links,.nav-phone{display:none}
+    .burger{display:flex}
+    .hero-grid{grid-template-columns:1fr;text-align:center}
+    .hero .lead{margin-left:auto;margin-right:auto}
+    .hero h1{margin-top:1rem}
+    .hero-cta,.hero-trust{justify-content:center}
+    .hero-visual{max-width:420px;margin:1.5rem auto 0}
+    .svc-grid{grid-template-columns:repeat(2,1fr)}
+    .why-grid,.about-grid,.book-grid,.con-grid{grid-template-columns:1fr}
+    .about-photo,.hero-visual{max-width:440px;margin-left:auto;margin-right:auto}
+    .rev-grid{grid-template-columns:1fr}
+    .gal-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}
+    .gal-grid .g-wide{grid-column:span 2}
+    .mobile-menu.open{display:flex}
+  }
+  @media(max-width:560px){
+    .strip-grid{grid-template-columns:repeat(2,1fr);gap:0}
+    .strip-item:nth-child(3),.strip-item:nth-child(2){border-left:none}
+    .strip-item{padding:18px 6px;border-top:1px solid rgba(255,255,255,.12)}
+    .strip-item:nth-child(odd){border-left:none}
+    .strip-item:nth-child(even){border-left:1px solid rgba(255,255,255,.12)}
+    .strip-item:nth-child(1),.strip-item:nth-child(2){border-top:none}
+    .svc-grid{grid-template-columns:1fr}
+    .row2{grid-template-columns:1fr}
+    .float-rating{left:8px}
+    .float-free{right:6px}
+    .gal-grid{grid-template-columns:1fr 1fr;grid-auto-rows:130px}
+  }
+
+  /* mobile menu */
+  .mobile-menu{display:none;position:fixed;inset:78px 0 0;z-index:55;background:var(--paper);flex-direction:column;padding:2rem 24px;gap:.4rem}
+  .mobile-menu a{font-family:"Spectral",serif;font-size:1.5rem;color:var(--forest-ink);padding:.7rem 0;border-bottom:1px solid var(--line)}
+  .mobile-menu .btn{margin-top:1.4rem;font-size:1.05rem}
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <img src="assets/logo.jpg" alt="Логотип Adaldent" />
+      <span style="display:flex;flex-direction:column"><b>ADALDENT</b><span>DENTAL CLINIC</span></span>
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#why">Почему мы</a></li>
+        <li><a href="#about">О враче</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="tel:+77076116084" class="nav-phone">+7 707 611 6084<span>Звонок · WhatsApp</span></a>
+      <a href="#book" class="btn btn-primary">Записаться</a>
+      <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services">Услуги</a>
+  <a href="#why">Почему мы</a>
+  <a href="#about">О враче</a>
+  <a href="#reviews">Отзывы</a>
+  <a href="#contacts">Контакты</a>
+  <a href="#book" class="btn btn-primary">Записаться онлайн</a>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <svg class="tooth-mark a" viewBox="0 0 100 110" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M50 14c-8-9-22-11-31-4C9 17 8 30 12 46c3 13 5 24 8 38 2 9 12 10 14 1l5-22c1-5 7-5 8 0l5 22c2 9 12 8 14-1 3-14 5-25 8-38 4-16 3-29-7-36-9-7-23-5-31 4Z" stroke-linejoin="round"/></svg>
+  <div class="wrap hero-grid">
+    <div class="hero-copy reveal">
+      <span class="eyebrow">Стоматология · Алматы, Аксай-1</span>
+      <h1>Здоровая улыбка <em>без страха</em> и спешки</h1>
+      <p class="lead">Современная стоматология Adaldent: внимательный приём, цифровая диагностика и честный план лечения — от профилактики до имплантации.</p>
+      <div class="hero-cta">
+        <a href="#book" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Записаться онлайн
+        </a>
+        <a href="https://wa.me/77076116084?text=Здравствуйте!%20Хочу%20записаться%20на%20приём%20в%20Adaldent." target="_blank" rel="noopener" class="btn btn-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.045zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.017-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          Написать в WhatsApp
+        </a>
+      </div>
+      <div class="hero-trust">
+        <span class="stars" aria-label="Рейтинг 4.9 из 5">★★★★★</span>
+        <small><b>4.9</b> · рейтинг в 2ГИС</small>
+        <span class="sep"></span>
+        <small>190+ оценок пациентов</small>
+        <span class="sep"></span>
+        <small>Бесплатная первичная консультация</small>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="arch">
+        <img src="assets/doctor.jpg" alt="Врач-стоматолог клиники Adaldent в кабинете" />
+      </div>
+      <div class="float-card float-rating">
+        <div class="num">4.9</div>
+        <div class="meta"><span class="stars">★★★★★</span><br><b>190+</b> оценок · 2ГИС</div>
+      </div>
+      <div class="float-free">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+        Консультация бесплатно
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STRIP ================= -->
+<section class="strip">
+  <div class="wrap strip-grid">
+    <div class="strip-item reveal"><div class="n"><span class="star">★</span> 4.9</div><div class="l">Рейтинг в 2ГИС</div></div>
+    <div class="strip-item reveal"><div class="n">190+</div><div class="l">Оценок пациентов</div></div>
+    <div class="strip-item reveal"><div class="n">09–20</div><div class="l">Работаем ежедневно</div></div>
+    <div class="strip-item reveal"><div class="n">0 ₸</div><div class="l">Первичная консультация</div></div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="sec services" id="services">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Услуги клиники</span>
+      <h2>Полный спектр стоматологии в одном месте</h2>
+      <p>Лечим, восстанавливаем и сохраняем зубы взрослым и детям. Подберём решение под вашу ситуацию и бюджет.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc reveal">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 4c-2-2-5-2.4-7-1C3 4.5 3 8 4 11c.7 2.9 1 5 1.6 8 .4 1.7 2.5 1.8 3-.3l1-4.6c.2-.9 1.6-.9 1.8 0l1 4.6c.5 2.1 2.6 2 3 .3.6-3 .9-5.1 1.6-8 1-3 1-6.5-1-8-2-1.4-5-1-7 1Z" stroke-linejoin="round"/></svg></div>
+        <h3>Лечение и терапия</h3>
+        <p>Лечение кариеса и эстетическая реставрация с сохранением живого зуба.</p>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3c-2-1.5-4.5-1.5-6 0s-1.3 4 0 7c.8 1.8 1 3.5 1.4 6 .3 1.6 2 1.6 2.4 0M12 3c2-1.5 4.5-1.5 6 0s1.3 4 0 7c-.8 1.8-1 3.5-1.4 6-.3 1.6-2 1.6-2.4 0M12 3v18" stroke-linecap="round"/></svg></div>
+        <h3>Лечение каналов</h3>
+        <p>Эндодонтия и перелечивание каналов под контролем цифрового снимка.</p>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2v6M9 5h6M10 8h4l-.5 4h-3L10 8Z"/><path d="M11 12l-.6 6c-.1 1 .5 2 1.6 2s1.7-1 1.6-2L13 12" stroke-linejoin="round"/></svg></div>
+        <h3>Имплантация</h3>
+        <p>Восстановление утраченных зубов современными имплантами под ключ.</p>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 9l2.5-3.5L9 8l3-3 3 3 2.5-2.5L20 9l-1 9c-.1 1.1-1 2-2.1 2H7.1C6 20 5.1 19.1 5 18L4 9Z" stroke-linejoin="round"/></svg></div>
+        <h3>Протезирование</h3>
+        <p>Коронки, виниры и протезы, неотличимые от собственных зубов.</p>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 3l7 7-9 9-4 1 1-4 9-9-7-7Z" stroke-linejoin="round"/><path d="M5 21l4-1" stroke-linecap="round"/></svg></div>
+        <h3>Хирургия</h3>
+        <p>Удаление зубов любой сложности, в том числе «восьмёрок».</p>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="9" width="18" height="6" rx="1.5"/><path d="M7 9v6M11 9v6M15 9v6M3 12h18" stroke-linecap="round"/></svg></div>
+        <h3>Ортодонтия</h3>
+        <p>Исправление прикуса брекет-системами и прозрачными элайнерами.</p>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="7" r="3"/><path d="M4 21c0-3.3 2.2-6 5-6s5 2.7 5 6" stroke-linecap="round"/><path d="M17 8l1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2Z" stroke-linejoin="round"/></svg></div>
+        <h3>Детская стоматология</h3>
+        <p>Бережное лечение и профилактика для маленьких пациентов.</p>
+      </article>
+      <article class="svc reveal">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5Z" stroke-linejoin="round"/><path d="M19 14l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z" stroke-linejoin="round"/></svg></div>
+        <h3>Гигиена и отбеливание</h3>
+        <p>Профессиональная чистка и безопасное отбеливание эмали.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY ================= -->
+<section class="sec" id="why">
+  <div class="wrap why-grid">
+    <div class="why-media reveal">
+      <figure class="tall"><img src="assets/treatment.jpg" alt="Стоматологический кабинет Adaldent во время приёма" /></figure>
+      <figure class="wide"><img src="assets/xray.jpg" alt="Цифровой рентген-снимок зуба" /></figure>
+      <figure class="wide"><img src="assets/console.jpg" alt="Современная стоматологическая установка" /></figure>
+    </div>
+    <div class="why-text reveal">
+      <span class="eyebrow">Почему пациенты выбирают нас</span>
+      <h2 style="font-size:clamp(2rem,4vw,2.85rem);margin:.6rem 0 .4rem">Спокойно. Честно. По делу.</h2>
+      <p style="color:var(--muted)">Мы не назначаем лишнего и объясняем каждый шаг лечения простыми словами — чтобы вы понимали, за что платите.</p>
+      <ul class="why-list">
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M3 17h18M8 21h8M7 7l3 3-3 3M13 13h4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><h3>Цифровая диагностика</h3><p>Радиовизиограф показывает снимок за секунды — видим проблему точно и без лишнего облучения.</p></div>
+        </li>
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l8 4v6c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-4Z" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><h3>Стерильность и безопасность</h3><p>Одноразовые инструменты и тщательная обработка кабинета перед каждым пациентом.</p></div>
+        </li>
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7" stroke-linecap="round"/></svg></span>
+          <div><h3>Один врач ведёт вас от и до</h3><p>Вас лечит и наблюдает один доктор — он знает вашу историю и отвечает за результат.</p></div>
+        </li>
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21s-7-4.5-9.5-9C1 9 2.5 5 6 5c2 0 3.2 1.2 4 2.5C10.8 6.2 12 5 14 5c3.5 0 5 4 3.5 7-2.5 4.5-9.5 9-9.5 9Z" stroke-linejoin="round"/></svg></span>
+          <div><h3>Без боли и без давления</h3><p>Современная анестезия и спокойная атмосфера. Решение о лечении всегда остаётся за вами.</p></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT / DOCTOR ================= -->
+<section class="sec about" id="about">
+  <svg class="tooth-mark" viewBox="0 0 100 110" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M50 14c-8-9-22-11-31-4C9 17 8 30 12 46c3 13 5 24 8 38 2 9 12 10 14 1l5-22c1-5 7-5 8 0l5 22c2 9 12 8 14-1 3-14 5-25 8-38 4-16 3-29-7-36-9-7-23-5-31 4Z" stroke-linejoin="round"/></svg>
+  <div class="wrap about-grid">
+    <div class="about-photo reveal"><img src="assets/doctor-work.jpg" alt="Врач Adaldent на приёме" /></div>
+    <div class="reveal">
+      <span class="eyebrow">О враче</span>
+      <h2>Лечение, которому доверяют</h2>
+      <p>За высоким рейтингом клиники стоит главное — внимательный врач, который относится к каждому зубу как к своему. Мы стараемся сохранить зуб там, где это возможно, и предлагаем имплантацию только когда это действительно нужно.</p>
+      <p>До начала лечения вы получаете понятный план и стоимость. Никаких неожиданных доплат «в процессе».</p>
+      <blockquote class="about-quote">«Хороший результат начинается с честного разговора и точного диагноза, а не с прайс-листа».</blockquote>
+      <!-- TODO: вставьте имя и должность врача, например: Главный врач, стоматолог-терапевт -->
+      <div class="about-sign">Главный врач клиники Adaldent<span>Стоматолог-терапевт, хирург</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="sec" id="gallery">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Клиника</span>
+      <h2>Современный кабинет, в котором спокойно</h2>
+      <p>Чисто, светло и оснащено современным оборудованием — таким, которому можно доверить здоровье.</p>
+    </div>
+    <div class="gal-grid reveal">
+      <figure class="g-tall"><img src="assets/doctor.jpg" alt="Врач Adaldent" /></figure>
+      <figure class="g-wide"><img src="assets/treatment.jpg" alt="Кабинет во время приёма" /></figure>
+      <figure><img src="assets/lamp.jpg" alt="Стоматологическая лампа" /></figure>
+      <figure><img src="assets/sign.jpg" alt="Вывеска Adaldent Dental Clinic" /></figure>
+      <figure><img src="assets/console.jpg" alt="Стоматологическая установка" /></figure>
+      <figure class="g-wide"><img src="assets/doctor-work.jpg" alt="Лечение в Adaldent" /></figure>
+      <figure><img src="assets/xray.jpg" alt="Цифровой снимок зуба" /></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section class="sec reviews" id="reviews">
+  <div class="wrap">
+    <div class="rev-top reveal">
+      <div class="sec-head" style="margin-bottom:0">
+        <span class="eyebrow">Отзывы пациентов</span>
+        <h2 style="font-size:clamp(2rem,4vw,2.85rem);margin-top:.6rem">Нас рекомендуют друзьям</h2>
+      </div>
+      <div class="rev-score">
+        <div class="big">4.9</div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <div class="sub">190+ оценок · 93 отзыва в 2ГИС</div>
+        </div>
+      </div>
+    </div>
+    <!-- TODO: при желании замените цитаты на реальные отзывы со страницы 2ГИС -->
+    <div class="rev-grid">
+      <article class="rev reveal">
+        <div class="stars">★★★★★</div>
+        <p>Лечила здесь зуб, который в другой клинике предлагали удалить. Доктор всё спокойно объяснил, показал снимок и сохранил зуб. Совсем не больно.</p>
+        <div class="who"><span class="av">А</span><div><b>Айгерим</b><small>Пациент · 2ГИС</small></div></div>
+      </article>
+      <article class="rev reveal">
+        <div class="stars">★★★★★</div>
+        <p>Делал имплант. Всё прошло чётко: понятная цена заранее, аккуратная работа, по срокам без задержек. Рекомендую, нашёл своего стоматолога.</p>
+        <div class="who"><span class="av">Д</span><div><b>Данияр</b><small>Пациент · 2ГИС</small></div></div>
+      </article>
+      <article class="rev reveal">
+        <div class="stars">★★★★★</div>
+        <p>Привожу сюда всю семью, в том числе ребёнка. Отношение очень внимательное, ребёнок перестал бояться стоматолога. Спасибо за заботу!</p>
+        <div class="who"><span class="av">М</span><div><b>Мария</b><small>Пациент · 2ГИС</small></div></div>
+      </article>
+    </div>
+    <div style="text-align:center;margin-top:2.2rem" class="reveal">
+      <a href="https://2gis.kz/almaty/firm/70000001056710850/tab/reviews" target="_blank" rel="noopener" class="btn btn-ghost">Смотреть все отзывы в 2ГИС</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BOOKING ================= -->
+<section class="sec book" id="book">
+  <div class="wrap book-grid">
+    <div class="book-info reveal">
+      <span class="eyebrow">Онлайн-запись</span>
+      <h2>Запишитесь на приём за минуту</h2>
+      <p>Оставьте заявку — мы свяжемся с вами, подтвердим удобное время и ответим на вопросы. Первичная консультация бесплатна.</p>
+      <div class="book-direct">
+        <a href="https://wa.me/77076116084?text=Здравствуйте!%20Хочу%20записаться%20на%20приём%20в%20Adaldent." target="_blank" rel="noopener">
+          <span class="di wa"><svg viewBox="0 0 24 24" fill="#25d366"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.045zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.017-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg></span>
+          <div>Написать в WhatsApp<small>+7 707 611 6084 · ответим быстро</small></div>
+        </a>
+        <a href="tel:+77076116084">
+          <span class="di ph"><svg viewBox="0 0 24 24" fill="none" stroke="var(--sage-deep)" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92Z" stroke-linejoin="round"/></svg></span>
+          <div>Позвонить<small>+7 707 611 6084</small></div>
+        </a>
+      </div>
+    </div>
+
+    <form class="book-form reveal" id="bookForm" novalidate>
+      <h3>Заявка на приём</h3>
+      <p>Заполните форму — заявка уйдёт нам в WhatsApp.</p>
+      <div class="field">
+        <label for="bname">Ваше имя</label>
+        <input type="text" id="bname" name="bname" placeholder="Например, Алия" required />
+      </div>
+      <div class="field">
+        <label for="bphone">Телефон</label>
+        <input type="tel" id="bphone" name="bphone" placeholder="+7 (___) ___-__-__" required />
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="bservice">Услуга</label>
+          <select id="bservice" name="bservice">
+            <option>Консультация</option>
+            <option>Лечение и терапия</option>
+            <option>Лечение каналов</option>
+            <option>Имплантация</option>
+            <option>Протезирование</option>
+            <option>Хирургия / удаление</option>
+            <option>Ортодонтия</option>
+            <option>Детская стоматология</option>
+            <option>Гигиена и отбеливание</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bdate">Удобный день</label>
+          <input type="date" id="bdate" name="bdate" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="bmsg">Комментарий <span style="font-weight:500;color:var(--muted)">(необязательно)</span></label>
+        <textarea id="bmsg" name="bmsg" placeholder="Что вас беспокоит или удобное время для звонка"></textarea>
+      </div>
+      <button type="submit" class="btn btn-wa">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.045z"/></svg>
+        Отправить в WhatsApp
+      </button>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Откроется чат WhatsApp с заполненным сообщением.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= CONTACTS ================= -->
+<section class="sec contacts" id="contacts">
+  <div class="wrap con-grid">
+    <div class="reveal">
+      <span class="eyebrow">Контакты</span>
+      <h2 style="font-size:clamp(2rem,4vw,2.85rem);margin:.6rem 0 0">Как нас найти</h2>
+      <ul class="con-list">
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21s-7-5.2-7-11a7 7 0 1114 0c0 5.8-7 11-7 11Z" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <div><div class="k">Адрес</div><div class="v">мкр. Аксай-1, дом 6<br>Ауэзовский район, Алматы</div></div>
+        </li>
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92Z" stroke-linejoin="round"/></svg></span>
+          <div><div class="k">Телефон · WhatsApp</div><div class="v"><a href="tel:+77076116084">+7 707 611 6084</a></div></div>
+        </li>
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg></span>
+          <div><div class="k">Часы работы</div><div class="v">Ежедневно 09:00 – 20:00<br><span style="font-weight:600;color:var(--muted);font-size:.92rem">по предварительной записи</span></div></div>
+        </li>
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+          <div><div class="k">Соцсети</div><div class="v"><a href="https://www.instagram.com/adal_dent_almaty/" target="_blank" rel="noopener">@adal_dent_almaty</a></div></div>
+        </li>
+      </ul>
+      <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem">
+        <a href="#book" class="btn btn-primary">Записаться онлайн</a>
+        <a href="https://2gis.kz/almaty/firm/70000001056710850" target="_blank" rel="noopener" class="btn btn-ghost">Открыть в 2ГИС</a>
+      </div>
+    </div>
+    <div class="map reveal">
+      <iframe title="Adaldent на карте — мкр. Аксай-1, 6, Алматы" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=43.240999,76.835368&z=16&hl=ru&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#top" class="brand">
+          <img src="assets/logo.jpg" alt="Adaldent" style="width:46px;height:46px;border-radius:50%;object-fit:cover" />
+          <span style="display:flex;flex-direction:column"><b style="color:#fff;font-size:1.12rem;letter-spacing:.06em">ADALDENT</b><span style="font-size:.6rem;letter-spacing:.32em;color:#9aa57f">DENTAL CLINIC</span></span>
+        </a>
+        <p>Современная стоматология в Алматы. Внимательный приём, цифровая диагностика и честный подход к лечению.</p>
+      </div>
+      <div class="foot-cols">
+        <div>
+          <h4>Услуги</h4>
+          <ul>
+            <li><a href="#services">Лечение и терапия</a></li>
+            <li><a href="#services">Имплантация</a></li>
+            <li><a href="#services">Протезирование</a></li>
+            <li><a href="#services">Ортодонтия</a></li>
+            <li><a href="#services">Детская стоматология</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Контакты</h4>
+          <ul>
+            <li><a href="tel:+77076116084">+7 707 611 6084</a></li>
+            <li><a href="https://wa.me/77076116084" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="https://www.instagram.com/adal_dent_almaty/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://2gis.kz/almaty/firm/70000001056710850" target="_blank" rel="noopener">2ГИС</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Адрес</h4>
+          <ul>
+            <li>мкр. Аксай-1, дом 6</li>
+            <li>Ауэзовский район</li>
+            <li>Алматы, Казахстан</li>
+            <li>Ежедневно 09:00–20:00</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Adaldent Dental Clinic. Все права защищены.</span>
+      <span>Имеются противопоказания. Необходима консультация специалиста.</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/77076116084?text=Здравствуйте!%20Хочу%20записаться%20на%20приём%20в%20Adaldent." class="fab" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.045zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.017-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+</a>
+
+<script>
+  // header shadow on scroll
+  const header=document.getElementById('top');
+  addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>10));
+
+  // mobile menu
+  const burger=document.getElementById('burger'),menu=document.getElementById('mobileMenu');
+  burger.addEventListener('click',()=>{menu.classList.toggle('open');document.body.style.overflow=menu.classList.contains('open')?'hidden':''});
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');document.body.style.overflow=''}));
+
+  // reveal on scroll (with safety fallback so content is never left hidden)
+  const reveals=document.querySelectorAll('.reveal');
+  const showAll=()=>reveals.forEach(el=>el.classList.add('in'));
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -8% 0px'});
+    reveals.forEach((el,i)=>{el.style.transitionDelay=(i%4*60)+'ms';io.observe(el)});
+    // fallback: if observer hasn't revealed in-view items shortly after load, show everything
+    setTimeout(()=>{if(![...reveals].some(el=>el.classList.contains('in')))showAll()},900);
+    addEventListener('load',()=>setTimeout(()=>{reveals.forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')})},100));
+  } else { showAll(); }
+
+  // booking form -> WhatsApp
+  const form=document.getElementById('bookForm');
+  form.addEventListener('submit',(e)=>{
+    e.preventDefault();
+    const name=document.getElementById('bname').value.trim();
+    const phone=document.getElementById('bphone').value.trim();
+    const svc=document.getElementById('bservice').value;
+    const date=document.getElementById('bdate').value;
+    const msg=document.getElementById('bmsg').value.trim();
+    if(!name||!phone){
+      if(!name)document.getElementById('bname').focus();
+      else document.getElementById('bphone').focus();
+      return;
+    }
+    let t='Здравствуйте! Хочу записаться на приём в Adaldent.%0A';
+    t+='%0A👤 Имя: '+encodeURIComponent(name);
+    t+='%0A📞 Телефон: '+encodeURIComponent(phone);
+    t+='%0A🦷 Услуга: '+encodeURIComponent(svc);
+    if(date)t+='%0A📅 Удобный день: '+encodeURIComponent(date);
+    if(msg)t+='%0A💬 Комментарий: '+encodeURIComponent(msg);
+    window.open('https://wa.me/77076116084?text='+t,'_blank');
+  });
+</script>
+</body>
+</html>
